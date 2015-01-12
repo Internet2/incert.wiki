@@ -1,0 +1,21 @@
+<Content xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://incert.incommon.org/schemas ../Schemas/tasklist.xsd">
+  <Branches>
+    <TaskBranch name="restorepoint.set restore point">
+      <UserInterface.DisableCloseButton>
+        <Properties>
+          <Dialog>Main dialog</Dialog>
+        </Properties>
+      </UserInterface.DisableCloseButton>
+      <SystemRestore.SetRestorePoint minimumTaskTime="3">
+        <Properties>
+          <Name>!ApplicationTitle!</Name>
+        </Properties>
+      </SystemRestore.SetRestorePoint>
+      <UserInterface.EnableCloseButton>
+        <Properties>
+          <Dialog>Main dialog</Dialog>
+        </Properties>
+      </UserInterface.EnableCloseButton>
+    </TaskBranch>
+  </Branches>
+</Content>

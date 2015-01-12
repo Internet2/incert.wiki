@@ -1,0 +1,11 @@
+<Content xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://incert.incommon.org/schemas ../Schemas/tasklist.xsd">
+  <Branches>
+    <TaskBranch name="restorepoint.set restore point">
+      <SystemRestore.SetRestorePoint minimumTaskTime="3">
+        <Properties>
+          <Name>!ApplicationTitle!</Name>
+        </Properties>
+      </SystemRestore.SetRestorePoint>
+    </TaskBranch>
+  </Branches>
+</Content>

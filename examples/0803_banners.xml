@@ -1,0 +1,268 @@
+<Content xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://incert.incommon.org/schemas ../Schemas/tasklist.xsd">
+  <Banners>
+    <SimpleBanner name="LoginBanner" height="550" width="500">
+      <Content>
+        <SimpleParagraph margin="0,36,0,36" fontSize="24" alignment="Center">
+          <Content>
+            <DirectTextContent>!ApplicationTitle! Login</DirectTextContent>
+          </Content>
+        </SimpleParagraph>
+        <SimpleParagraph>
+          <Content>
+            <DirectTextContent>Username:</DirectTextContent>
+          </Content>
+        </SimpleParagraph>
+        <SimpleInputField settingKey="username" controlKey="username"/>
+        <SimpleParagraph margin="0,8,0,0">
+          <Content>
+            <DirectTextContent>Passphrase:</DirectTextContent>
+          </Content>
+        </SimpleParagraph>
+        <PasswordInputField settingKey="passphrase" controlKey="passphrase"/>
+        <SimpleParagraph margin="0,8,0,0">
+          <Content>
+            <DirectTextContent>Credential 2:</DirectTextContent>
+          </Content>
+        </SimpleParagraph>
+        <SimpleInputField settingKey="credential2" controlKey="credential2"/>
+        <SimpleParagraph margin="0,8,0,0">
+          <Content>
+            <DirectTextContent>Credential 3:</DirectTextContent>
+          </Content>
+        </SimpleParagraph>
+        <SimpleInputField settingKey="credential3" controlKey="credential3" />
+        <SimpleParagraph margin="0,8,0,0">
+          <Content>
+            <DirectTextContent>Credential 4:</DirectTextContent>
+          </Content>
+        </SimpleParagraph>
+        <SimpleInputField settingKey="credential4"  controlKey="credential4"/>
+        <SimpleParagraph controlKey="Instructions" margin="0,12,0,0">
+          <Content>
+            <DirectTextContent>Please provide your network credentials and click Login to continue.</DirectTextContent>
+          </Content>
+        </SimpleParagraph>
+        <ProgressParagraph settingKey="AuthenticatingMessage" controlKey="AuthenticatingMessage" margin="0,12,0,0">
+          <Content>
+            <DirectTextContent>Please wait while !ApplicationTitle! verifies your network credentials</DirectTextContent>
+          </Content>
+        </ProgressParagraph>
+      </Content>
+      <Buttons>
+        <ResultButton>
+          <Target>NextButton</Target>
+          <Text>Login</Text>
+          <IsDefaultButton>true</IsDefaultButton>
+          <Result>ControlResults.NextResult</Result>
+        </ResultButton>
+        <DisabledButton>
+          <Target>BackButton</Target>
+          <Text>Back</Text>
+        </DisabledButton>
+        <UrlButton>
+          <Target>HelpButton</Target>
+          <Text>Help</Text>
+          <Value>https://certdev0.incommontest.org/incommon/index.html</Value>
+        </UrlButton>
+      </Buttons>
+      <Actions>
+        <DisableControlAction>
+          <Conditions.Any>
+            <Settings.SettingNotPresent key="username" />
+            <Settings.SettingNotPresent key="passphrase" />
+            <Settings.SettingNotPresent key="credential2" />
+            <Settings.SettingNotPresent key="credential3" />
+            <Settings.SettingNotPresent key="credential4" />
+            <Settings.SettingEquals key="authenticating" value="true" />
+          </Conditions.Any>
+          <ControlKey>NextButton</ControlKey>
+        </DisableControlAction>
+        <EnableControlAction>
+          <Conditions.All>
+            <Settings.SettingPresent key="username" />
+            <Settings.SettingPresent key="passphrase" />
+            <Settings.SettingPresent key="credential2" />
+            <Settings.SettingPresent key="credential3" />
+            <Settings.SettingPresent key="credential4" />
+            <Settings.SettingNotEqual key="authenticating" value="true" />
+          </Conditions.All>
+          <ControlKey>NextButton</ControlKey>
+        </EnableControlAction>
+        <HideControlAction onetime="true">
+          <ControlKey>AuthenticatingMessage</ControlKey>
+        </HideControlAction>
+        <SetFocusAction onetime="true">
+          <Conditions.All>
+            <Settings.SettingNotPresent key="username" />
+          </Conditions.All>
+          <ControlKey>username</ControlKey>
+        </SetFocusAction>
+        <SetFocusAction onetime="true">
+          <Conditions.All>
+            <Settings.SettingPresent key="username" />
+            <Settings.SettingNotPresent key="passphrase" />
+          </Conditions.All>
+          <ControlKey>passphrase</ControlKey>
+        </SetFocusAction>
+        <SetFocusAction onetime="true">
+          <Conditions.All>
+            <Settings.SettingPresent key="username" />
+            <Settings.SettingPresent key="passphrase" />
+            <Settings.SettingNotPresent key="credential2" />
+          </Conditions.All>
+          <ControlKey>credential2</ControlKey>
+        </SetFocusAction>
+        <SetFocusAction onetime="true">
+          <Conditions.All>
+            <Settings.SettingPresent key="username" />
+            <Settings.SettingPresent key="passphrase" />
+            <Settings.SettingPresent key="credential2" />
+            <Settings.SettingNotPresent key="credential3" />
+          </Conditions.All>
+          <ControlKey>credential3</ControlKey>
+        </SetFocusAction>
+        <SetFocusAction onetime="true">
+          <Conditions.All>
+            <Settings.SettingPresent key="username" />
+            <Settings.SettingPresent key="passphrase" />
+            <Settings.SettingPresent key="credential2" />
+            <Settings.SettingPresent key="credential3" />
+            <Settings.SettingNotPresent key="credential4" />
+          </Conditions.All>
+          <ControlKey>credential4</ControlKey>
+        </SetFocusAction>
+        <SelectAllContentAction onetime="true">
+          <Conditions.All>
+            <Settings.SettingPresent key="username" />
+            <Settings.SettingPresent key="passphrase" />
+            <Settings.SettingPresent key="credential2" />
+            <Settings.SettingPresent key="credential3" />
+            <Settings.SettingPresent key="credential4" />
+          </Conditions.All>
+          <ControlKey>passphrase</ControlKey>
+        </SelectAllContentAction>
+      </Actions>
+    </SimpleBanner>
+
+    <SimpleBanner name="LicenseDialog" margin="12,12,12,6" height="550" width="500">
+      <Content>
+        <CheckInputField controlKey="agree checkbox" settingKey="agree to license" margin="0" padding="8,0,0,0" dock="Bottom">
+          <Content>
+            <DirectTextContent>I have read and agree to the above</DirectTextContent>
+          </Content>
+        </CheckInputField>
+        <ContentBlockParagraph banner="license text" margin="0,0,0,8" borderSize="2,2,2,2" borderColor="Black" padding="12"/>
+      </Content>
+      <Buttons>
+        <ResultButton>
+          <Target>NextButton</Target>
+          <Text>Next</Text>
+          <IsDefaultButton>true</IsDefaultButton>
+          <Result>ControlResults.NextResult</Result>
+        </ResultButton>
+        <ResultButton>
+          <Target>BackButton</Target>
+          <Text>Back</Text>
+          <Result>ControlResults.BackResult</Result>
+        </ResultButton>
+      </Buttons>
+      <Actions>
+        <EnableControlAction>
+          <Conditions.All>
+            <Settings.SettingEquals key="agree to license" value="true" ignoreCase="true"/>
+          </Conditions.All>
+          <ControlKey>NextButton</ControlKey>
+        </EnableControlAction>
+        <DisableControlAction>
+          <Conditions.All>
+            <Settings.SettingNotEqual key="agree to license" value="true" ignoreCase="true"/>
+          </Conditions.All>
+          <ControlKey>NextButton</ControlKey>
+        </DisableControlAction>
+        <SetFocusAction onetime="true">
+          <Conditions.All>
+            <Settings.SettingNotEqual key="agree to license" value="true" ignoreCase="true"/>
+          </Conditions.All>
+          <ControlKey>agree checkbox</ControlKey>
+        </SetFocusAction>
+      </Actions>
+    </SimpleBanner>
+
+    <SimpleBanner name="license text" scrollable="true" background="White">
+      <Content>
+        <SimpleParagraph fontWeight="Bold" alignment="Center" fontSize="14" padding="0,20,0,20" color="Black">
+          <Content>
+            <DirectTextContent>Lorem Ipsum Licensum</DirectTextContent>
+          </Content>
+        </SimpleParagraph>
+        <SimpleParagraph padding="0,12,0,0" color="Black">
+          <Content>
+            <DirectTextContent>Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. </DirectTextContent>
+          </Content>
+        </SimpleParagraph>
+        <SimpleParagraph padding="0,12,0,0" color="Black">
+          <Content>
+            <DirectTextContent>Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium, totam rem aperiam, eaque ipsa quae ab illo inventore veritatis et quasi architecto beatae vitae dicta sunt explicabo. Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit, sed quia consequuntur magni dolores eos qui ratione voluptatem sequi nesciunt.</DirectTextContent>
+          </Content>
+        </SimpleParagraph>
+        <SimpleParagraph padding="0,12,0,0" color="Black">
+          <Content>
+            <DirectTextContent>eque porro quisquam est, qui dolorem ipsum quia dolor sit amet, consectetur, adipisci velit, sed quia non numquam eius modi tempora incidunt ut labore et dolore magnam aliquam quaerat voluptatem.</DirectTextContent>
+          </Content>
+        </SimpleParagraph>
+        <SimpleParagraph padding="0,12,0,0" color="Black">
+          <Content>
+            <DirectTextContent>Ut enim ad minima veniam, quis nostrum exercitationem ullam corporis suscipit laboriosam, nisi ut aliquid ex ea commodi consequatur? Quis autem vel eum iure reprehenderit qui in ea voluptate velit esse quam nihil molestiae consequatur, vel illum qui dolorem eum fugiat quo voluptas nulla pariatur?</DirectTextContent>
+          </Content>
+        </SimpleParagraph>
+        <SimpleParagraph padding="0,12,0,0" color="Black">
+          <Content>
+            <DirectTextContent>Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. </DirectTextContent>
+          </Content>
+        </SimpleParagraph>
+        <SimpleParagraph padding="0,12,0,0" color="Black">
+          <Content>
+            <DirectTextContent>Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium, totam rem aperiam, eaque ipsa quae ab illo inventore veritatis et quasi architecto beatae vitae dicta sunt explicabo. Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit, sed quia consequuntur magni dolores eos qui ratione voluptatem sequi nesciunt.</DirectTextContent>
+          </Content>
+        </SimpleParagraph>
+      </Content>
+    </SimpleBanner>
+    
+    <SimpleBanner name="ReadyBanner" height="450" width="500">
+      <Content>
+        <SimpleParagraph margin="0,24,0,36">
+          <Content>
+            <DirectTextContent/>
+          </Content>
+        </SimpleParagraph>
+        <FramedButton defaultButton="true" verticalAlignment="Center" fontSize="24" alignment="Center">
+          <Content>
+            <DirectTextContent>Start</DirectTextContent>
+          </Content>
+        </FramedButton>
+        <SimpleParagraph alignment="Center" margin="20,24,20,0" fontSize="14">
+          <Content>
+            <DirectTextContent>Click start to begin the !ApplicationTitle! process.</DirectTextContent>
+          </Content>
+        </SimpleParagraph>
+      </Content>
+      <Buttons>
+        <DisabledButton>
+          <Target>NextButton</Target>
+          <Text>Next</Text>
+        </DisabledButton>
+        <ResultButton>
+          <Target>BackButton</Target>
+          <Text>Back</Text>
+          <Result>ControlResults.BackResult</Result>
+        </ResultButton>
+        <UrlButton>
+          <Target>HelpButton</Target>
+          <Text>Help</Text>
+          <Value>https://certdev0.incommontest.org/incommon/index.html</Value>
+        </UrlButton>
+      </Buttons>
+    </SimpleBanner>
+    
+  </Banners>
+</Content>
