@@ -93,4 +93,22 @@ Our xml files are starting to get too long to include their full text inline in 
   ```
   This tells the engine to import the contents of `networksecurity.xml` at the start of the main branch.
 
-4. 
+4. In `tasklist.xml`, add this xml block to your main branch. Put this block after the `UserInterface.ChangeBanner` task that displays the `ConfigureProgressBanner`:
+
+  ```xml
+  <UserInterface.ChangeBanner>
+    <Properties>
+      <Dialog>Main dialog</Dialog>
+      <Banner>ConfigureProgressBanner</Banner>
+    </Properties>
+  </UserInterface.ChangeBanner>
+      
+  <Control.ReturnBranchResult>
+    <Properties>
+      <Branch>networksecurity.configure</Branch>
+    </Properties>
+  </Control.ReturnBranchResult>
+  ```
+  Note: I've included the `UserInterface.ChangeBanner` block above for clarity. It only needs to appear once in your `main` branch.
+
+1. Upload `tasklist.xml` [![external link](images/el.gif)](examples/1601_tasklist.xml) and `networksecurity.xml` [![external link](images/el.gif)](examples/1601_networksecurity.xml) to your server and run the engine. The engine should now evaluate the state of the Windows Firewall and enable it if necessary:
