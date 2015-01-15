@@ -1,0 +1,54 @@
+﻿<Content xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://incert.incommon.org/schemas ../Schemas/tasklist.xsd">
+  <Branches>
+    <TaskBranch name="networksecurity.configure">
+      <UserInterface.ActivateCheckedParagraph minimumTaskTime="1">
+        <Properties>
+          <Dialog>Main dialog</Dialog>
+          <ControlKey>Configuring network security</ControlKey>
+        </Properties>
+      </UserInterface.ActivateCheckedParagraph>
+      <Control.ReturnBranchResult>
+        <Properties>
+          <Branch>networksecurity.configure firewall</Branch>
+        </Properties>
+      </Control.ReturnBranchResult>
+      <UserInterface.CompleteCheckedParagraph minimumTaskTime="1">
+        <Properties>
+          <Dialog>Main dialog</Dialog>
+          <ControlKey>Configuring network security</ControlKey>
+        </Properties>
+      </UserInterface.CompleteCheckedParagraph>
+    </TaskBranch>
+
+    <TaskBranch name="networksecurity.configure firewall">
+      <Control.ReturnLeaveBranchNextResult>
+        <Conditions.All>
+          <Firewall.IsFirewallEnabled profile="All"/>
+        </Conditions.All>
+      </Control.ReturnLeaveBranchNextResult>
+      <UserInterface.SetCheckedParagraphSubtitle>
+        <Properties>
+          <Dialog>Main dialog</Dialog>
+          <ControlKey>Configuring network security</ControlKey>
+        </Properties>
+        <Content>
+          <ProgressParagraph settingKey="Configuring network security subtitle" margin="0,0,0,0" padding="0,0,0,0" style="InsetText">
+            <Content>
+              <DirectTextContent>Enabling Windows firewall</DirectTextContent>
+            </Content>
+          </ProgressParagraph>
+        </Content>
+      </UserInterface.SetCheckedParagraphSubtitle>
+      <UserInterface.StartMessageTimer>
+        <Properties>
+          <SettingKey>Configuring network security subtitle</SettingKey>
+        </Properties>
+      </UserInterface.StartMessageTimer>
+      <Firewall.EnableFirewall minimumTaskTime="3">
+        <Properties>
+          <Profile>All</Profile>
+        </Properties>
+      </Firewall.EnableFirewall>
+    </TaskBranch>
+  </Branches>
+</Content>
