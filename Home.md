@@ -1,6 +1,6 @@
 ###Incert wiki
 
-This wiki is meant to be a starting point for documentation and tutorials pertaining to the InCert project.... 
+This wiki is meant to be a starting point for documentation and tutorials pertaining to the InCert project.
 
 **Index**
 
